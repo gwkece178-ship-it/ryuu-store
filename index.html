@@ -121,6 +121,23 @@ s1.setAttribute('crossorigin','*');
 s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
-<!--End of Tawk.to Script-->
+<!--End of Tawk.to Script--><button onclick="document.getElementById('dep').style.display='flex'" style="position:fixed;top:115px;right:15px;background:#108ee9;color:white;padding:10px 14px;border-radius:999px;border:none;font-weight:bold;z-index:999;">💰 Deposit</button>
+<div id="dep" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;align-items:center;justify-content:center;">
+<div style="background:#111;color:white;padding:20px;border-radius:16px;width:85%;max-width:320px;text-align:center;font-family:sans-serif;">
+<h3>💰 Deposit Saldo</h3>
+<p>Minimal Rp1<br>Payment hanya DANA</p>
+<input id="nominal" type="number" placeholder="Nominal, contoh 5000" style="width:90%;padding:12px;border-radius:10px;border:none;margin:10px 0;">
+<button onclick="bayarDep()" style="width:100%;padding:12px;border:none;border-radius:10px;background:#108ee9;color:white;font-weight:bold;">Bayar via DANA</button>
+<button onclick="document.getElementById('dep').style.display='none'" style="width:100%;padding:10px;border:none;border-radius:10px;margin-top:8px;">Tutup</button>
+</div></div>
+<script>
+function bayarDep(){
+let n=document.getElementById('nominal').value;
+if(!n||n<1){alert('Minimal deposit Rp1');return;}
+let dana='085766874829';
+navigator.clipboard.writeText(dana);
+alert('Nomor DANA '+dana+' sudah disalin. Transfer Rp'+Number(n).toLocaleString('id-ID')+' ke nomor itu, lalu kirim bukti ke WhatsApp admin ya.');
+}
+</script>
 </body>
 </html>
