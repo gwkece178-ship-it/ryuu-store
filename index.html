@@ -122,6 +122,12 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
-<style>.wa{display:none!important}</style>
+<style>.wa{display:none!important}</style><div id="loading" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;font-family:sans-serif;">
+<div style="width:45px;height:45px;border:5px solid #333;border-top-color:#00e5ff;border-radius:50%;animation:putar 0.8s linear infinite;"></div>
+<h2 style="margin-top:18px;letter-spacing:3px;">RYUU STORE</h2>
+<p style="color:#aaa;">Loading...</p>
+</div>
+<style>@keyframes putar{to{transform:rotate(360deg)}}</style>
+<script>setTimeout(function(){document.getElementById('loading').style.display='none'},1500);</script>
 </body>
 </html>
