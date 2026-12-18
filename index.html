@@ -86,10 +86,12 @@ footer{text-align:center;color:#666;font-size:12px;margin-top:20px}
 <p><b>Bayar pakai apa?</b><br>DANA / QRIS, tanya admin aja.</p><br>
 <p><b>Proses berapa lama?</b><br>1-5 menit setelah bayar.</p>
 </div>
-<div style="text-align:center;margin:20px;">
-  <h3>Bayar Pakai QRIS</h3>
+<div id="qris" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;">
+  <h3 style="color:white;">Bayar Pakai QRIS</h3>
   <img src="IMG-20261218-WA0007.jpg" style="width:250px;border-radius:15px;">
-  <p>Scan, bayar Rp5.000, terus kirim bukti ke WhatsApp ya</p>
+  <p style="color:white;">Scan, bayar Rp5.000, terus kirim bukti ke WhatsApp ya</p>
+  <button onclick="document.getElementById('qris').style.display='none'" style="background:red;color:white;padding:10px 20px;border:none;border-radius:999px;font-weight:bold;">Tutup</button>
+</div>
 <div id="tutorial" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center;flex-direction:column;padding:20px;">
   <h2 style="color:white;">Video Tutorial Login AM Prem</h2>
   <video controls style="width:100%;max-width:400px;border-radius:12px;">
