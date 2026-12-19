@@ -138,5 +138,36 @@ s0.parentNode.insertBefore(s1,s0);
 </div>
 <style>@keyframes putar{to{transform:rotate(360deg)}}</style>
 <script>setTimeout(function(){document.getElementById('loading').style.display='none'},1500);</script>
+<button id="btnLogin">Login Google</button>
+<button id="btnLogout" style="display:none">Logout</button>
+<p id="userInfo"></p>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBG4nRLsvp-aSxeEMUb5BftdkHUiaC6S2Y",
+  authDomain: "toko-gw-e750b.firebaseapp.com",
+  projectId: "toko-gw-e750b",
+  storageBucket: "toko-gw-e750b.firebasestorage.app",
+  messagingSenderId: "978427364551",
+  appId: "1:978427364551:web:43269829abec82ab09eae2",
+  measurementId: "G-23VSVTKBKN"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+document.getElementById("btnLogin").onclick = () => signInWithPopup(auth, provider);
+document.getElementById("btnLogout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, (user) => {
+  document.getElementById("btnLogin").style.display = user ? "none" : "block";
+  document.getElementById("btnLogout").style.display = user ? "block" : "none";
+  document.getElementById("userInfo").textContent = user ? "Halo, " + user.displayName : "";
+});
+  </script>
 </body>
 </html>
