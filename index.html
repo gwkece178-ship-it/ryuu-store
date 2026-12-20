@@ -100,13 +100,7 @@ footer{text-align:center;color:#666;font-size:12px;margin-top:20px}
 <p><b>Bayar pakai apa?</b><br>DANA / QRIS, tanya admin aja.</p><br>
 <p><b>Proses berapa lama?</b><br>1-5 menit setelah bayar.</p>
 </div>
-<div id="qris" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;">
-  <h3 style="color:white;">Bayar Pakai QRIS</h3>
-  <img src="IMG-20261218-WA0007.jpg" style="width:250px;border-radius:15px;">
-  <p style="color:white;">Scan, bayar Rp5.000, terus kirim bukti ke WhatsApp ya</p>
-  <button onclick="document.getElementById('qris').style.display='none'" style="background:red;color:white;padding:10px 20px;border:none;border-radius:999px;font-weight:bold;">Tutup</button>
-</div>
-<div id="tutorial" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center;flex-direction:column;padding:20px;">
+
   <h2 style="color:white;">Video Tutorial Login AM Prem</h2>
   <video controls style="width:100%;max-width:400px;border-radius:12px;">
     <source src="tutorial.mp4" type="video/mp4">
@@ -143,40 +137,6 @@ s0.parentNode.insertBefore(s1,s0);
 </div>
 <style>@keyframes putar{to{transform:rotate(360deg)}}</style>
 <script>setTimeout(function(){document.getElementById('loading').style.display='none'},1500);</script>
-<div style="position:fixed;top:15px;left:15px;z-index:9999;text-align:left">
-  <button id="btnLogin" style="display:flex;align-items:center;gap:8px;background:#fff;color:#000;border:none;padding:8px 14px;border-radius:999px;font-weight:bold;cursor:pointer">
-    <img src="https://www.google.com/favicon.ico" width="18" height="18"> Login
-  </button>
-  <button id="btnLogout" style="display:none;background:#fff;color:#000;border:none;padding:8px 14px;border-radius:999px;font-weight:bold;cursor:pointer">Logout</button>
-  <p id="userInfo" style="color:#fff;font-size:12px;margin:5px 0 0 5px"></p>
-</div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBG4nRLsvp-aSxeEMUb5BftdkHUiaC6S2Y",
-  authDomain: "toko-gw-e750b.firebaseapp.com",
-  projectId: "toko-gw-e750b",
-  storageBucket: "toko-gw-e750b.firebasestorage.app",
-  messagingSenderId: "978427364551",
-  appId: "1:978427364551:web:43269829abec82ab09eae2",
-  measurementId: "G-23VSVTKBKN"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
-
-document.getElementById("btnLogin").onclick = () => signInWithPopup(auth, provider);
-document.getElementById("btnLogout").onclick = () => signOut(auth);
-
-onAuthStateChanged(auth, (user) => {
-  document.getElementById("btnLogin").style.display = user ? "none" : "block";
-  document.getElementById("btnLogout").style.display = user ? "block" : "none";
-  document.getElementById("userInfo").textContent = user ? "Halo, " + user.displayName : "";
-});
-  </script>
 </body>
 </html>
