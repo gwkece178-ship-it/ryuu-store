@@ -131,11 +131,13 @@ s0.parentNode.insertBefore(s1,s0);
 </div>
 <style>@keyframes putar{to{transform:rotate(360deg)}}</style>
 <script>setTimeout(function(){document.getElementById('loading').style.display='none'},1500);</script>
-<div id="tutorial" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;max-width:400px;background:#111;padding:15px;border-radius:12px;border:1px solid #333;text-align:center;z-index:999">
-<h2 style="color:#ffcc00">🎬 Video Tutorial AM Prem</h2>
-<video controls style="width:100%;border-radius:10px"><source src="tutorial.mp4" type="video/mp4"></video>
-<br>
-<button onclick="document.getElementById('tutorial').style.display='none'" style="margin-top:10px;background:#ff4444;color:white;border:none;padding:8px 15px;border-radius:8px">❌ Tutup Tutorial</button>
+<div id="tutorial" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:9999;text-align:center;padding-top:40px;box-sizing:border-box">
+<h2 style="color:#fff">Tutorial AM Prem</h2>
+<video controls style="width:90%;max-width:480px;border-radius:12px">
+<source src="tutorial.mp4" type="video/mp4">
+</video>
+<br><br>
+<button onclick="document.getElementById('tutorial').style.display='none'" style="background:#ef4444;color:#fff;border:none;padding:10px 20px;border-radius:10px;font-weight:700;cursor:pointer">Tutup Tutorial</button>
 </div>
 </body>
 </html>
