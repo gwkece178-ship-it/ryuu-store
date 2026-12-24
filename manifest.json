@@ -1,0 +1,11 @@
+{
+  "name": "Ryuu Store",
+  "short_name": "Ryuu Store",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#070b13",
+  "theme_color": "#00dca3",
+  "icons": [
+    { "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
